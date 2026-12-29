@@ -1,0 +1,282 @@
+[
+  {
+    "id": "xm5",
+    "name": "索尼 WH-1000XM5 头戴式降噪耳机",
+    "brand": "SONY",
+    "category": "数码",
+    "base": 329.0,
+    "spec": "黑色 · 蓝牙 5.2 · 30 小时续航 · 主动降噪",
+    "image": "images/xm5.jpg",
+    "url": "#/compare/xm5"
+  },
+  {
+    "id": "watch",
+    "name": "Apple Watch SE 智能手表（第 2 代）",
+    "brand": "Apple",
+    "category": "数码",
+    "base": 219.0,
+    "spec": "40mm 银色铝金属表壳 · GPS · 午夜色表带",
+    "image": "images/watch.jpg",
+    "url": "#/compare/watch"
+  },
+  {
+    "id": "af1",
+    "name": "Nike Air Force 1 低帮板鞋",
+    "brand": "NIKE",
+    "category": "服饰",
+    "base": 88.0,
+    "spec": "白色 · US 9 · 全掌气垫 · 真皮鞋面",
+    "image": "images/af1.jpg",
+    "url": "#/compare/af1"
+  },
+  {
+    "id": "serum",
+    "name": "SK-II 护肤精华露「神仙水」230ml",
+    "brand": "SK-II",
+    "category": "美妆",
+    "base": 118.0,
+    "spec": "230ml · 含 Pitera 酵母精华 · 玻璃瓶装",
+    "image": "images/serum.jpg",
+    "url": "#/compare/serum"
+  },
+  {
+    "id": "lego",
+    "name": "城市街景积木建筑模型 1368 颗粒",
+    "brand": "BRICK LAB",
+    "category": "玩具",
+    "base": 96.0,
+    "spec": "1368 颗粒 · 18+ · 含小人仔与街灯配件",
+    "image": "images/lego.jpg",
+    "url": "#/compare/lego"
+  },
+  {
+    "id": "thermos",
+    "name": "不锈钢真空保温杯 500ml",
+    "brand": "THERMOS",
+    "category": "家居",
+    "base": 21.0,
+    "spec": "500ml · 316 不锈钢 · 双层真空 · 一键开合",
+    "image": "images/thermos.jpg",
+    "url": "#/compare/thermos"
+  },
+  {
+    "id": "iphone16",
+    "name": "Apple iPhone 16 128GB 智能手机",
+    "brand": "Apple",
+    "category": "数码",
+    "base": 899.0,
+    "spec": "128GB · A18 芯片 · 6.1 英寸 OLED · 4800 万像素双摄",
+    "image": "images/iphone16.jpg",
+    "url": "#/compare/iphone16"
+  },
+  {
+    "id": "ipad10",
+    "name": "Apple iPad（第 10 代）64GB",
+    "brand": "Apple",
+    "category": "数码",
+    "base": 349.0,
+    "spec": "10.9 英寸 Liquid Retina · Wi-Fi · 64GB · 支持 Apple Pencil",
+    "image": "images/ipad10.jpg",
+    "url": "#/compare/ipad10"
+  },
+  {
+    "id": "kindle",
+    "name": "Kindle Paperwhite 16GB 电子书阅读器",
+    "brand": "Amazon",
+    "category": "数码",
+    "base": 159.0,
+    "spec": "7 英寸 300ppi · 16GB · IPX8 防水 · 冷暖光",
+    "image": "images/kindle.jpg",
+    "url": "#/compare/kindle"
+  },
+  {
+    "id": "mxmaster",
+    "name": "罗技 MX Master 3S 无线鼠标",
+    "brand": "Logitech",
+    "category": "数码",
+    "base": 99.0,
+    "spec": "8000 DPI · 静音微动 · 蓝牙 / 2.4G 双模 · 石墨黑",
+    "image": "images/mxmaster.jpg",
+    "url": "#/compare/mxmaster"
+  },
+  {
+    "id": "anker737",
+    "name": "Anker 737 便携充电宝 24000mAh",
+    "brand": "Anker",
+    "category": "数码",
+    "base": 149.0,
+    "spec": "24000mAh · 140W 双向快充 · 数显屏 · 三口输出",
+    "image": "images/anker737.jpg",
+    "url": "#/compare/anker737"
+  },
+  {
+    "id": "airpodspro2",
+    "name": "Apple AirPods Pro 2 主动降噪耳机",
+    "brand": "Apple",
+    "category": "数码",
+    "base": 249.0,
+    "spec": "USB-C 版 · 主动降噪 · 自适应通透 · 单次 6 小时",
+    "image": "images/airpodspro2.jpg",
+    "url": "#/compare/airpodspro2"
+  },
+  {
+    "id": "switcholed",
+    "name": "Nintendo Switch OLED 游戏机",
+    "brand": "Nintendo",
+    "category": "数码",
+    "base": 349.0,
+    "spec": "7 英寸 OLED 屏 · 64GB · 白色 Joy-Con · 港版",
+    "image": "images/switcholed.jpg",
+    "url": "#/compare/switcholed"
+  },
+  {
+    "id": "nb990",
+    "name": "New Balance 990v6 复古跑鞋",
+    "brand": "New Balance",
+    "category": "服饰",
+    "base": 199.0,
+    "spec": "黑色 · US 9 · 透气网面 · ABZORB 缓震",
+    "image": "images/nb990.jpg",
+    "url": "#/compare/nb990"
+  },
+  {
+    "id": "levis511",
+    "name": "Levi's 511 修身直筒牛仔裤",
+    "brand": "Levi\\",
+    "category": "服饰",
+    "base": 69.0,
+    "spec": "深蓝 · W32 L32 · 弹力棉 · 经典五袋款",
+    "image": "images/levis511.jpg",
+    "url": "#/compare/levis511"
+  },
+  {
+    "id": "uniqlo",
+    "name": "优衣库 摇粒绒立领外套",
+    "brand": "UNIQLO",
+    "category": "服饰",
+    "base": 49.0,
+    "spec": "深灰 · M 码 · 双面摇粒绒 · 拉链立领",
+    "image": "images/uniqlo.jpg",
+    "url": "#/compare/uniqlo"
+  },
+  {
+    "id": "estee",
+    "name": "雅诗兰黛 特润修护肌活精华露 50ml",
+    "brand": "ESTÉE LAUDER",
+    "category": "美妆",
+    "base": 105.0,
+    "spec": "50ml · 小棕瓶 · 含二裂酵母发酵产物",
+    "image": "images/estee.jpg",
+    "url": "#/compare/estee"
+  },
+  {
+    "id": "dior999",
+    "name": "迪奥 烈艳蓝金唇膏 999 正红",
+    "brand": "DIOR",
+    "category": "美妆",
+    "base": 42.0,
+    "spec": "3.5g · 哑光质地 · 经典正红色号",
+    "image": "images/dior999.jpg",
+    "url": "#/compare/dior999"
+  },
+  {
+    "id": "falcon",
+    "name": "LEGO 星球大战 千年隼 75257",
+    "brand": "LEGO",
+    "category": "玩具",
+    "base": 159.0,
+    "spec": "1351 颗粒 · 8-14 岁 · 含 7 个人仔",
+    "image": "images/falcon.jpg",
+    "url": "#/compare/falcon"
+  },
+  {
+    "id": "popmart",
+    "name": "POP MART MOLLY 盲盒手办",
+    "brand": "POP MART",
+    "category": "玩具",
+    "base": 15.0,
+    "spec": "随机 1 款 · 约 7cm · 潮玩手办",
+    "image": "images/popmart.jpg",
+    "url": "#/compare/popmart"
+  },
+  {
+    "id": "dyson",
+    "name": "戴森 Supersonic 吹风机 HD15",
+    "brand": "DYSON",
+    "category": "家居",
+    "base": 429.0,
+    "spec": "1600W · 智能温控 · 5 档风力 · 礼盒装",
+    "image": "images/dyson.jpg",
+    "url": "#/compare/dyson"
+  },
+  {
+    "id": "zoji",
+    "name": "象印 电饭煲 5.5 合",
+    "brand": "ZOJIRUSHI",
+    "category": "家居",
+    "base": 259.0,
+    "spec": "5.5 合 · IH 压力 · 50 种菜单 · 日本制造",
+    "image": "images/zoji.jpg",
+    "url": "#/compare/zoji"
+  },
+  {
+    "id": "ikea",
+    "name": "宜家 MARKUS 人体工学办公椅",
+    "brand": "IKEA",
+    "category": "家居",
+    "base": 249.0,
+    "spec": "高背网布 · 可调扶手 · 倾仰锁定 · 黑色",
+    "image": "images/ikea.jpg",
+    "url": "#/compare/ikea"
+  },
+  {
+    "id": "garmin265",
+    "name": "佳明 Forerunner 265 运动手表",
+    "brand": "GARMIN",
+    "category": "运动",
+    "base": 449.0,
+    "spec": "AMOLED 屏 · 多频 GPS · 15 天续航 · 心率血氧",
+    "image": "images/garmin265.jpg",
+    "url": "#/compare/garmin265"
+  },
+  {
+    "id": "lululemon",
+    "name": "lululemon Align 高腰瑜伽裤",
+    "brand": "lululemon",
+    "category": "运动",
+    "base": 98.0,
+    "spec": "裸感面料 · 25 英寸 · 高腰 · 黑色",
+    "image": "images/lululemon.jpg",
+    "url": "#/compare/lululemon"
+  },
+  {
+    "id": "godiva",
+    "name": "GODIVA 松露巧克力礼盒 24 颗",
+    "brand": "GODIVA",
+    "category": "食品",
+    "base": 38.0,
+    "spec": "24 颗 · 多种口味 · 可可脂含量 55%",
+    "image": "images/godiva.jpg",
+    "url": "#/compare/godiva"
+  },
+  {
+    "id": "twinings",
+    "name": "川宁 英式早餐红茶 100 袋装",
+    "brand": "TWININGS",
+    "category": "食品",
+    "base": 12.0,
+    "spec": "100 袋 × 2g · 原装进口 · 经典拼配",
+    "image": "images/twinings.jpg",
+    "url": "#/compare/twinings"
+  },
+  {
+    "id": "pampers",
+    "name": "帮宝适 婴儿纸尿裤 大号 104 片",
+    "brand": "Pampers",
+    "category": "母婴",
+    "base": 45.0,
+    "spec": "L 码 · 9-14kg · 超薄干爽 · 拉拉裤",
+    "image": "images/pampers.jpg",
+    "url": "#/compare/pampers"
+  }
+]

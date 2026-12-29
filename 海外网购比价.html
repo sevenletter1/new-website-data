@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<meta name="description" content="PriceScope 全球购物比价：一键对比 8 个海外平台，自动计算商品价、国际运费和预估税费。">
+<title>PriceScope · 全球购物比价</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --ink2:#475467;
+  --muted:#8794a8;
+  --line:#e6eaf2;
+  --line-soft:#f0f3f9;
+  --accent:#4f46e5;
+  --accent2:#06b6d4;
+  --green:#10b981;
+  --amber:#f59e0b;
+  --radius:18px;
+  --shadow:0 20px 45px -28px rgba(15,23,42,.45);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 520px at 8% -8%, rgba(79,70,229,.10), transparent 62%),
+    radial-gradient(760px 460px at 96% 0%, rgba(6,182,212,.12), transparent 60%),
+    var(--bg);
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{display:block}
+
+/* ===== 顶部导航 ===== */
+.nav{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.82);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.nav-inner{
+  width:min(1240px,calc(100% - 40px));
+  margin:0 auto;height:64px;
+  display:flex;align-items:center;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{
+  width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:17px;font-weight:700;
+  box-shadow:0 8px 18px -8px rgba(79,70,229,.8);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:16px;font-weight:900;letter-spacing:.01em}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.12em}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;
+  font-size:12px;color:var(--ink2);
+  background:#f1f4fa;border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.pill b{color:var(--ink);font-weight:700}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:#eef1f8;border:1px solid var(--line)}
+.seg-btn{
+  border:0;background:transparent;cursor:pointer;
+  padding:6px 13px;border-radius:999px;
+  font-size:12px;font-weight:500;color:var(--ink2);
+  transition:background .18s,color .18s,box-shadow .18s;
+}
+.seg-btn.active{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 2px 8px rgba(15,23,42,.1)}
+
+/* ===== 主体 ===== */
+.wrap{width:min(1240px,calc(100% - 40px));margin:0 auto;padding-bottom:40px}
+.hero{padding:38px 0 22px}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:700}
+h1{
+  margin:10px 0 10px;
+  font-size:clamp(26px,3.3vw,40px);
+  line-height:1.22;font-weight:900;letter-spacing:-.015em;
+}
+.lede{margin:0;font-size:15px;line-height:1.75;color:var(--ink2);max-width:760px}
+.lede b{color:var(--ink)}
+.search{
+  margin-top:22px;
+  display:flex;align-items:center;gap:10px;
+  width:min(600px,100%);
+  padding:6px 6px 6px 16px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 12px 30px -22px rgba(15,23,42,.6);
+  transition:border-color .2s,box-shadow .2s;
+}
+.search:focus-within{border-color:rgba(79,70,229,.5);box-shadow:0 0 0 4px rgba(79,70,229,.1)}
+.search-icon{font-size:18px;color:var(--muted);flex:0 0 auto}
+.search input{
+  flex:1;min-width:0;border:0;outline:none;background:transparent;
+  font-family:inherit;font-size:14.5px;color:var(--ink);
+  padding:10px 0;
+}
+.search input::placeholder{color:#a9b4c6}
+.clear{
+  border:0;background:#f1f4fa;color:var(--ink2);
+  border-radius:10px;padding:8px 12px;font-size:12px;cursor:pointer;
+  flex:0 0 auto;
+}
+.clear:hover{background:#e7ecf6}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.cat-label{font-size:12px;color:var(--muted);margin-right:2px}
+.cat{
+  border:1px solid var(--line);background:#fff;color:var(--ink2);
+  padding:7px 15px;border-radius:999px;font-size:13px;cursor:pointer;
+  transition:all .18s;
+}
+.cat:hover{border-color:rgba(79,70,229,.4);color:var(--ink)}
+.cat.active{
+  background:linear-gradient(135deg,var(--accent),#6d5bf0);
+  color:#fff;border-color:transparent;font-weight:700;
+  box-shadow:0 10px 22px -14px rgba(79,70,229,.9);
+}
+.cat em{
+  font-style:normal;font-size:11px;font-weight:600;opacity:.55;
+  margin-left:6px;font-variant-numeric:tabular-nums;
+}
+.cat.active em{opacity:.9}
+
+/* ===== 两栏 ===== */
+.grid{
+  display:grid;grid-template-columns:322px minmax(0,1fr);
+  gap:18px;align-items:start;
+}
+.side{
+  position:sticky;top:80px;
+  display:flex;flex-direction:column;gap:12px;
+  max-height:calc(100vh - 100px);
+}
+.side-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px}
+.side-head .t{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink2)}
+.side-head .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.plist{
+  flex:1;min-height:0;overflow-y:auto;
+  display:flex;flex-direction:column;gap:10px;
+  padding-right:4px;
+}
+.plist::-webkit-scrollbar{width:6px}
+.plist::-webkit-scrollbar-thumb{background:rgba(135,148,168,.35);border-radius:999px}
+
+.pcard{
+  display:flex;gap:12px;align-items:center;text-align:left;
+  padding:12px;border-radius:16px;cursor:pointer;
+  background:#fff;border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+  animation:rise .35s ease both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pcard:hover{transform:translateY(-2px);border-color:rgba(79,70,229,.35)}
+.pcard.active{
+  border-color:rgba(79,70,229,.75);
+  box-shadow:0 18px 36px -26px rgba(79,70,229,.9);
+  background:linear-gradient(180deg,#fff, #fbfbff);
+}
+.thumb{
+  width:62px;height:62px;border-radius:12px;flex:0 0 auto;
+  object-fit:cover;background:#f5f7fb;border:1px solid var(--line-soft);
+}
+.pinfo{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pname{
+  font-size:13.5px;font-weight:700;line-height:1.35;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.pmeta{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.prow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pbest{font-size:13px;font-weight:800;color:var(--accent)}
+.pbest em{font-style:normal;font-size:11px;font-weight:500;color:var(--muted);margin-left:2px}
+.pdiff{
+  font-size:11px;color:#0f766e;background:#e6fbf4;
+  border-radius:6px;padding:1px 6px;
+}
+
+.empty{
+  padding:26px 16px;border-radius:16px;background:#fff;border:1px dashed var(--line);
+  color:var(--muted);font-size:13px;text-align:center;line-height:1.7;
+}
+
+.rate-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:14px;box-shadow:var(--shadow-sm,0 1px 2px rgba(15,23,42,.05));
+}
+.rate-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.rate-title .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.12)}
+.rate-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.rate-row input{
+  width:88px;padding:7px 10px;border-radius:9px;
+  border:1px solid var(--line);background:#fafbfe;
+  font-family:inherit;font-size:13px;color:var(--ink);
+  outline:none;font-variant-numeric:tabular-nums;
+}
+.rate-row input:focus{border-color:rgba(79,70,229,.5);background:#fff}
+.rate-apply{
+  border:0;border-radius:9px;padding:7px 12px;cursor:pointer;
+  font-size:12.5px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+.rate-hint{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.6}
+
+/* ===== 详情 ===== */
+.detail{
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);
+  padding:22px clamp(16px,2.4vw,26px) 24px;
+}
+.dhead{display:flex;gap:22px;align-items:center}
+.hero-img{
+  width:212px;height:212px;border-radius:18px;flex:0 0 auto;
+  object-fit:cover;background:#f7f9fd;border:1px solid var(--line-soft);
+}
+.dhead-main{flex:1;min-width:0}
+.tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{
+  font-size:11px;letter-spacing:.08em;padding:4px 9px;border-radius:8px;
+  background:#f1f4fa;color:var(--ink2);font-weight:600;
+}
+.tag.brand{background:rgba(79,70,229,.08);color:var(--accent)}
+h2{margin:10px 0 8px;font-size:clamp(19px,2vw,25px);font-weight:900;line-height:1.3;letter-spacing:-.01em}
+.spec{margin:0;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi{
+  padding:12px 14px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#fcfdff,#f6f8fd);
+}
+.kpi .k{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.kpi .v{
+  display:block;margin-top:5px;font-size:20px;font-weight:900;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+}
+.kpi .s{display:block;margin-top:3px;font-size:11px;color:var(--ink2)}
+.kpi.low .v{color:#0b9a6d}
+.kpi.diff .v{color:var(--accent)}
+.verdict{
+  margin-top:14px;padding:12px 14px;border-radius:14px;
+  background:linear-gradient(100deg,rgba(16,185,129,.10),rgba(6,182,212,.06));
+  border:1px solid rgba(16,185,129,.25);
+  font-size:13px;line-height:1.7;color:#0b6b52;
+}
+.verdict b{color:#065f46}
+
+.toolbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line-soft);
+}
+.toolbar .lab{font-size:12px;color:var(--muted)}
+select{
+  font-family:inherit;font-size:13px;color:var(--ink);
+  padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;outline:none;cursor:pointer;
+}
+select:focus{border-color:rgba(79,70,229,.5)}
+.check{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);
+  cursor:pointer;user-select:none;
+}
+.check input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.toolbar .spacer{margin-left:auto}
+.toolbar .hint{font-size:11.5px;color:var(--muted)}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:13.5px}
+thead th{
+  text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);
+  letter-spacing:.06em;padding:12px 10px;border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+tbody td{padding:13px 10px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+tbody tr{transition:background .18s}
+tbody tr:hover{background:#fafbff}
+tr.cheapest{background:linear-gradient(90deg,rgba(16,185,129,.12),rgba(16,185,129,.02) 55%,transparent)}
+.plat{display:flex;align-items:center;gap:9px}
+.badge{
+  width:38px;height:30px;border-radius:9px;flex:0 0 auto;
+  display:grid;place-items:center;
+  font-size:10px;font-weight:900;letter-spacing:.02em;
+}
+.plat-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.plat-name .n{font-weight:700;font-size:13.5px;white-space:nowrap}
+.plat-name .r{font-size:11px;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.strong{font-weight:900;font-size:15.5px}
+.num.strong.lowest{color:#0b9a6d}
+.num.mute{color:var(--muted)}
+.rating{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rating .star{color:var(--amber)}
+.day{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);font-size:12.5px;white-space:nowrap}
+.tag-low{
+  display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;
+  font-size:10px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#10b981,#059669);
+  vertical-align:middle;
+}
+.buy{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:7px 12px;border-radius:9px;font-size:12px;
+  color:var(--accent);border:1px solid rgba(79,70,229,.28);
+  background:rgba(79,70,229,.05);white-space:nowrap;
+  transition:all .18s;
+}
+.buy:hover{background:var(--accent);color:#fff;border-color:transparent}
+
+/* 条形图 */
+.chart{margin-top:22px}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.chart-title{font-size:13.5px;font-weight:800;letter-spacing:.02em}
+.chart-sub{font-size:11.5px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:96px minmax(0,1fr) 108px;align-items:center;gap:10px}
+.bar-name{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:12px;border-radius:999px;background:#f1f4fa;overflow:hidden}
+.bar-fill{display:block;height:100%;width:0;border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.bar-val{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bar-row.cheap .bar-name{color:#0b9a6d;font-weight:700}
+.bar-row.cheap .bar-val{color:#0b9a6d}
+
+.note{
+  margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);
+  font-size:11.5px;line-height:1.8;color:var(--muted);
+}
+
+footer{
+  width:min(1240px,calc(100% - 40px));margin:0 auto;padding:10px 0 34px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--muted);line-height:1.8;
+}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:280px minmax(0,1fr)}
+  .dhead{gap:16px}
+  .hero-img{width:168px;height:168px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;max-height:none;min-width:0}
+  .pcard{width:100%}
+  .plist{max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
+  .dhead{flex-direction:column;align-items:flex-start}
+  .hero-img{width:100%;height:auto;aspect-ratio:16/10}
+  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .kpi{padding:10px 8px}
+  .kpi .v{font-size:15.5px}
+  .kpi .s{font-size:10.5px}
+  .bar-row{grid-template-columns:82px minmax(0,1fr) 96px}
+  .nav-inner{height:58px;gap:8px}
+  .brand-sub{display:none}
+  .brand-name{font-size:14px;white-space:nowrap}
+  .mark{width:30px;height:30px;font-size:15px}
+  #ratePill{display:none}
+  .seg{padding:2px}
+  .seg-btn{padding:5px 8px;font-size:11px;white-space:nowrap}
+  h1{font-size:26px}
+  .wrap{width:calc(100% - 28px)}
+  .search{padding-right:4px}
+  .search input{font-size:13.5px}
+  .clear{padding:7px 9px;font-size:11px}
+  table{min-width:0}
+  .c-ship,.c-tax,.c-rate,.c-item{display:none}
+  .plat-name .n{white-space:normal;line-height:1.3}
+  .buy{padding:6px 9px;font-size:11.5px}
+  .day{font-size:11.5px}
+  thead th, tbody td{padding:10px 6px}
+  table{font-size:12.5px}
+  .badge{width:30px;height:26px;font-size:9px;border-radius:8px}
+  .plat-name .n{font-size:12px}
+  .plat-name .r{font-size:10px}
+  .num.strong{font-size:14px}
+  .tag-low{margin-left:5px;padding:1px 5px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pcard{animation:none}
+  .bar-fill{transition:none}
+}
+
+/* ===== App 化改造：客户版 · 商品流 · 底部导航 ===== */
+.app{
+  width:min(1240px,calc(100% - 40px));
+  margin:0 auto;
+  padding-bottom:132px;
+}
+.view{display:none}
+.view.active{display:block;animation:viewIn .28s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-stats span{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);
+}
+.hero-stats b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+
+.page-head{padding:34px 0 18px}
+.page-title{
+  margin:8px 0 8px;
+  font-size:clamp(25px,3vw,36px);line-height:1.2;font-weight:900;letter-spacing:-.015em;
+}
+
+.home-toolbar{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin:2px 0 16px;
+}
+.section-title{margin:0;font-size:21px;line-height:1.3;font-weight:900;letter-spacing:-.01em}
+.section-sub{margin:5px 0 0;font-size:12px;color:var(--muted)}
+.sort-wrap{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.sort-wrap select{padding:8px 12px}
+
+/* 商品卡片 */
+.product-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:16px;align-items:stretch;
+}
+.product-card{
+  position:relative;display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 18px 40px -30px rgba(15,23,42,.42);
+  cursor:pointer;text-align:left;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+  animation:rise .35s ease both;
+}
+.product-card:hover{transform:translateY(-3px);border-color:rgba(79,70,229,.32);box-shadow:0 22px 44px -28px rgba(79,70,229,.5)}
+.product-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pc-media{position:relative;aspect-ratio:1/1;background:#f5f7fb;overflow:hidden;flex:0 0 auto}
+.pc-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.product-card:hover .pc-media img{transform:scale(1.04)}
+.pc-cat{
+  position:absolute;left:10px;top:10px;
+  padding:4px 8px;border-radius:8px;font-size:10.5px;font-weight:700;color:var(--ink2);
+  background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.7);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.fav-btn{
+  position:absolute;right:9px;top:9px;
+  width:34px;height:34px;border-radius:50%;border:0;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.92);color:#94a3b8;
+  box-shadow:0 8px 18px -10px rgba(15,23,42,.5);
+  transition:color .18s,transform .18s,background .18s;
+}
+.fav-btn:hover{transform:scale(1.06);color:#e11d48}
+.fav-btn svg{width:18px;height:18px}
+.fav-btn.on{color:#e11d48;background:#fff}
+.fav-btn.on svg path{fill:currentColor}
+.pc-body{display:flex;flex-direction:column;gap:6px;padding:13px 14px 14px;flex:1;min-width:0}
+.pc-brand{font-size:10.5px;letter-spacing:.1em;color:var(--accent);font-weight:800;text-transform:uppercase}
+.pc-name{
+  margin:0;font-size:14px;line-height:1.42;font-weight:700;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.pc-spec{
+  margin:0;font-size:11.5px;line-height:1.55;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.pc-foot{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:8px;
+  margin-top:auto;padding-top:11px;border-top:1px solid var(--line-soft);
+}
+.pc-from{display:block;margin-bottom:1px;font-size:10px;color:var(--muted)}
+.pc-price{font-size:18px;font-weight:900;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pc-price small{font-size:10px;font-weight:500;color:var(--muted);margin-left:2px}
+.pc-save{
+  flex:0 0 auto;font-size:10.5px;font-weight:700;color:#0f766e;
+  background:#e6fbf4;border-radius:7px;padding:3px 7px;white-space:nowrap;
+}
+.pc-best{margin-top:2px;font-size:10.5px;color:var(--muted)}
+.pc-best b{color:var(--ink2)}
+.home-note{
+  margin:18px 0 0;padding:12px 14px;border-radius:14px;
+  background:rgba(255,255,255,.6);border:1px dashed var(--line);
+  font-size:11.5px;line-height:1.7;color:var(--muted);
+}
+
+/* 分类页 */
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cat-card{
+  display:flex;align-items:center;gap:12px;min-width:0;
+  padding:17px;border-radius:18px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 16px 36px -30px rgba(15,23,42,.4);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.cat-card:hover{transform:translateY(-3px);border-color:rgba(79,70,229,.32);box-shadow:0 20px 40px -28px rgba(79,70,229,.45)}
+.cat-ico{
+  width:48px;height:48px;flex:0 0 auto;border-radius:15px;
+  display:grid;place-items:center;font-size:23px;background:#f3f5fb;
+}
+.cat-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cat-info strong{font-size:14.5px;font-weight:800}
+.cat-info em{font-style:normal;font-size:11px;color:var(--muted)}
+.cat-info span{font-size:11px;font-weight:700;color:var(--accent);margin-top:1px}
+.cat-arrow{margin-left:auto;color:var(--muted);font-size:16px}
+
+/* 收藏页 & 空状态 */
+.empty-state{
+  grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:56px 20px;border-radius:20px;
+  background:#fff;border:1px dashed var(--line);
+}
+.empty-emoji{font-size:42px;line-height:1;margin-bottom:14px}
+.empty-state h3{margin:0 0 6px;font-size:18px;font-weight:900}
+.empty-state p{margin:0 0 18px;font-size:13px;line-height:1.7;color:var(--muted);max-width:360px}
+.btn-primary,.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:0;border-radius:11px;padding:10px 16px;font-size:12.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:transform .18s,opacity .18s;
+}
+.btn-primary{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 24px -16px rgba(79,70,229,.9)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{color:var(--ink2);background:#f1f4fa;border:1px solid var(--line)}
+.btn-ghost:hover{background:#e8edf7}
+.btn-ghost:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* 我的 */
+.profile-hero{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:22px;border-radius:22px;color:#fff;
+  background:linear-gradient(135deg,#4f46e5,#06b6d4);
+  box-shadow:0 26px 50px -30px rgba(79,70,229,.75);
+}
+.profile-hero .mark{width:50px;height:50px;border-radius:16px;font-size:24px;background:rgba(255,255,255,.18);box-shadow:none}
+.profile-name{font-size:19px;font-weight:900;letter-spacing:.01em}
+.profile-sub{font-size:11.5px;opacity:.82;margin-top:2px}
+.profile-stats{display:flex;gap:22px;margin-left:auto}
+.profile-stats div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px}
+.profile-stats b{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}
+.profile-stats span{font-size:10.5px;opacity:.82}
+.panel{
+  margin-top:14px;padding:18px;border-radius:18px;
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.panel-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:800}
+.panel-title .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.12)}
+.panel-sub{margin:-4px 0 14px;font-size:12px;line-height:1.7;color:var(--muted)}
+.panel .rate-row{margin-top:12px}
+.panel .rate-row input{width:100px}
+.panel-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.panel-actions .btn-ghost{font-size:12px}
+.about-text{margin:0;font-size:12.5px;line-height:1.85;color:var(--ink2)}
+.about-text b{color:var(--ink)}
+
+/* 返回 / 收藏 */
+.back-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 0 12px}
+.back-btn,.fav-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--ink2);
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.back-btn:hover{border-color:rgba(79,70,229,.35);color:var(--ink)}
+.fav-toggle svg{width:16px;height:16px}
+.fav-toggle.on{color:#e11d48;border-color:rgba(225,29,72,.28);background:#fff5f7}
+.fav-toggle.on svg path{fill:currentColor}
+
+/* 实时搜索 */
+.search-btn{
+  flex:0 0 auto;border:0;border-radius:11px;padding:10px 16px;
+  font-size:12.5px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 12px 24px -16px rgba(79,70,229,.9);
+  transition:transform .18s,opacity .18s;
+}
+.search-btn:hover{transform:translateY(-1px)}
+.search-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.live-providers{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.live-provider-label{font-size:12px;color:var(--muted)}
+.live-provider-hint{font-size:11px;color:var(--muted)}
+.seg-btn:disabled{opacity:.4;cursor:not-allowed}
+.live-status{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:14px 0 4px;font-size:12px;line-height:1.6;color:var(--muted);
+}
+.live-status .dot{
+  width:7px;height:7px;border-radius:50%;flex:0 0 auto;
+  background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.12);
+}
+.live-status.warn .dot{background:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.14)}
+.live-status.error .dot{background:#e11d48;box-shadow:0 0 0 4px rgba(225,29,72,.12)}
+.live-status b{color:var(--ink2);font-weight:700}
+.live-status .spacer{margin-left:auto}
+.live-card .pc-save.ship{color:#92400e;background:#fff7ed}
+.live-card .pc-save.free{color:#0f766e;background:#e6fbf4}
+.live-card .pc-save.unknown{color:var(--muted);background:#f1f4fa}
+
+/* 底部导航 */
+.dock{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
+  z-index:50;width:min(460px,calc(100% - 24px));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);
+  border-radius:22px;box-shadow:0 24px 55px -22px rgba(15,23,42,.5);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.dock-btn{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:8px 4px;border-radius:16px;font-size:10.5px;font-weight:700;color:var(--muted);
+  transition:background .18s,color .18s;
+}
+.dock-btn svg{width:20px;height:20px}
+.dock-btn:hover{color:var(--ink)}
+.dock-btn.active{color:var(--accent);background:rgba(79,70,229,.09)}
+.dock-badge{
+  position:absolute;top:3px;right:calc(50% - 25px);
+  min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  display:grid;place-items:center;font-size:9px;font-weight:800;color:#fff;
+  background:#e11d48;box-shadow:0 4px 10px -4px rgba(225,29,72,.8);
+}
+.dock-badge[hidden]{display:none}
+
+/* 轻提示 */
+.toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);
+  z-index:80;padding:10px 16px;border-radius:999px;
+  background:#0f172a;color:#fff;font-size:12px;font-weight:600;
+  box-shadow:0 16px 35px -18px rgba(15,23,42,.8);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1080px){
+  .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .app{width:calc(100% - 28px)}
+  .product-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .app{padding-bottom:118px}
+  .dock{
+    left:0;right:0;bottom:0;transform:none;width:100%;
+    border-radius:20px 20px 0 0;border-left:0;border-right:0;border-bottom:0;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  .dock-btn{padding:7px 4px;font-size:10px}
+  .toast{bottom:86px}
+  .profile-stats{margin-left:0;width:100%;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
+  .profile-stats b{font-size:19px}
+}
+@media (max-width:560px){
+  .hero{padding:26px 0 18px}
+  .home-toolbar{align-items:flex-start}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pc-body{padding:11px 11px 12px;gap:4px}
+  .pc-name{font-size:12.5px}
+  .pc-spec{display:none}
+  .pc-brand{font-size:9.5px}
+  .pc-price{font-size:16px}
+  .pc-save{font-size:9.5px;padding:2px 5px}
+  .pc-best{font-size:9.5px}
+  .pc-cat{left:7px;top:7px;padding:3px 6px;font-size:9.5px}
+  .fav-btn{right:6px;top:6px;width:30px;height:30px}
+  .fav-btn svg{width:16px;height:16px}
+  .category-grid{gap:10px}
+  .cat-card{padding:13px;gap:9px}
+  .cat-ico{width:40px;height:40px;font-size:20px;border-radius:13px}
+  .cat-info strong{font-size:13px}
+  .cat-info span{font-size:10px}
+  .page-head{padding:24px 0 14px}
+  .back-row{padding:16px 0 10px}
+  .home-note{margin-top:14px}
+  .empty-state{padding:42px 16px}
+}
+@media (max-width:360px){
+  .product-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .view.active,.product-card{animation:none}
+  .product-card,.pc-media img,.fav-btn{transition:none}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部栏 ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#/home" aria-label="PriceScope 首页">
+      <span class="mark">⇄</span>
+      <span class="brand-text">
+        <span class="brand-name">PriceScope</span>
+        <span class="brand-sub">海外网购比价</span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <span class="pill" id="ratePill">汇率 1 USD ≈ <b>¥7.24</b></span>
+      <div class="seg" id="curSeg" aria-label="显示币种">
+        <button class="seg-btn active" type="button" data-cur="CNY">¥ CNY</button>
+        <button class="seg-btn" type="button" data-cur="USD">$ USD</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ===== 首页：商品流 ===== -->
+  <section class="view active" id="homeView">
+    <section class="hero">
+      <span class="eyebrow">GLOBAL SHOPPING · PRICE COMPARE</span>
+      <h1>同一件商品，8 个海外平台能差多少钱？</h1>
+      <p class="lede">
+        买之前先比一比。商品价、国际运费、预估税费一次算清，按<b>到手价</b>从低到高排列，
+        覆盖数码、服饰、美妆、玩具、家居、运动、食品与母婴。
+      </p>
+
+      <div class="hero-stats">
+        <span><b id="statProducts">28</b> 件商品</span>
+        <span><b id="statPlatforms">8</b> 个平台</span>
+        <span><b id="statQuotes">224</b> 条报价</span>
+      </div>
+
+      <div class="search">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索商品、品牌，如「耳机」「iPhone」「Nike」" autocomplete="off">
+        <button class="clear" id="clearBtn" type="button">清空</button>
+      </div>
+
+      <div class="cats" id="cats">
+        <span class="cat-label">分类</span>
+      </div>
+    </section>
+
+    <div class="home-toolbar">
+      <div>
+        <h2 class="section-title">热门商品</h2>
+        <p class="section-sub" id="homeSub">共 28 件商品</p>
+      </div>
+      <label class="sort-wrap">
+        <span>排序</span>
+        <select id="homeSort" aria-label="商品排序">
+          <option value="default">综合推荐</option>
+          <option value="price">到手价最低</option>
+          <option value="save">省钱最多</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <p class="home-note">
+      价格为参考报价，到手价按「商品价 + 国际运费 + 预估税费」计算。平台活动、库存和汇率随时可能变化，下单前请以平台结算页为准。商品图片来自公开网络，仅作比价展示。
+    </p>
+  </section>
+
+  <!-- ===== 实时搜索页 ===== -->
+  <section class="view" id="liveView">
+    <div class="page-head">
+      <span class="eyebrow">LIVE SEARCH</span>
+      <h1 class="page-title" id="liveTitle">实时搜索</h1>
+      <p class="lede" id="liveLede">输入任意关键词，从 Target / eBay 实时搜索商品；价格、运费和商品信息以平台返回为准。</p>
+    </div>
+    <div class="search">
+      <span class="search-icon">⌕</span>
+      <input id="liveSearchInput" type="search" placeholder="搜索任意商品，如「Sony XM5」「iPhone 16」" autocomplete="off">
+      <button class="search-btn" id="liveSearchBtn" type="button">搜索</button>
+    </div>
+    <div class="live-providers">
+      <span class="live-provider-label">搜索源</span>
+      <div class="seg" id="liveSeg" aria-label="搜索数据源">
+        <button class="seg-btn" type="button" data-live-provider="target">Target</button>
+        <button class="seg-btn" type="button" data-live-provider="ebay">eBay</button>
+      </div>
+      <span class="live-provider-hint" id="liveProviderHint">正在检测…</span>
+    </div>
+    <div class="live-status" id="liveStatus">
+      <span class="dot"></span><span>正在检测实时数据源…</span>
+    </div>
+    <div class="product-grid" id="liveGrid"></div>
+    <p class="home-note" id="liveNote">
+      搜索框下方可以切换 Target / eBay：Target 使用美国站公开搜索数据（无需注册），eBay 使用你配置的开发者 key。
+      Amazon、AliExpress、Walmart、Rakuten、Shopee 需要各自的联盟 API 权限；Temu、SHEIN 没有公开 API。
+    </p>
+  </section>
+
+  <!-- ===== 分类页 ===== -->
+  <section class="view" id="categoryView">
+    <div class="page-head">
+      <span class="eyebrow">CATEGORIES</span>
+      <h1 class="page-title">全部分类</h1>
+      <p class="lede">按品类挑选，点进去只看这一类商品。</p>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </section>
+
+  <!-- ===== 收藏页 ===== -->
+  <section class="view" id="favoritesView">
+    <div class="page-head">
+      <span class="eyebrow">SAVED</span>
+      <h1 class="page-title">我的收藏</h1>
+      <p class="lede" id="favSub">收藏喜欢的商品，方便随时比价。</p>
+    </div>
+    <div class="product-grid" id="favGrid"></div>
+  </section>
+
+  <!-- ===== 我的 ===== -->
+  <section class="view" id="profileView">
+    <div class="page-head">
+      <span class="eyebrow">ACCOUNT</span>
+      <h1 class="page-title">我的</h1>
+      <p class="lede">币种、汇率与比价说明。</p>
+    </div>
+
+    <div class="profile-hero">
+      <span class="mark">⇄</span>
+      <div>
+        <div class="profile-name">PriceScope</div>
+        <div class="profile-sub">你的海外购物比价助手</div>
+      </div>
+      <div class="profile-stats">
+        <div><b id="profFavCount">0</b><span>收藏</span></div>
+        <div><b id="profProductCount">28</b><span>商品</span></div>
+        <div><b id="profPlatformCount">8</b><span>平台</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title"><span class="dot"></span>显示币种与汇率</h3>
+      <p class="panel-sub">切换币种只改变显示单位，不改变比价结果；汇率可按你的实际结算汇率调整。</p>
+      <div class="seg" id="profSeg" aria-label="显示币种">
+        <button class="seg-btn active" type="button" data-cur="CNY">¥ CNY</button>
+        <button class="seg-btn" type="button" data-cur="USD">$ USD</button>
+      </div>
+      <div class="rate-row">
+        <span>1 USD =</span>
+        <input id="rateInput" type="number" min="5" max="12" step="0.01" value="7.24">
+        <span>CNY</span>
+        <button class="rate-apply" id="rateApply" type="button">应用</button>
+      </div>
+      <div class="rate-hint">当前汇率会同步到首页、收藏和比价详情。</div>
+      <div class="rate-hint" id="backendStatus">实时搜索：正在检测…</div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title"><span class="dot"></span>关于比价</h3>
+      <p class="about-text">
+        <b>到手价 = 商品价 + 国际运费 + 预估税费。</b>
+        不同平台按商品基价乘以平台系数测算，页面价格为参考报价，会随平台活动、汇率和库存变化，实际请以平台下单页为准。商品图片来自公开网络，仅作比价展示，版权归各品牌和平台所有。
+      </p>
+      <div class="panel-actions">
+        <button class="btn-ghost" id="syncRateBtn" type="button">同步实时汇率</button>
+        <button class="btn-ghost" id="clearFavBtn" type="button">暂无收藏</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 比价详情 ===== -->
+  <section class="view" id="compareView">
+    <div class="back-row">
+      <button class="back-btn" id="backBtn" type="button">← 返回</button>
+      <button class="fav-toggle" id="compareFav" type="button" data-fav="" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+        </svg>
+        <span class="fav-label">收藏</span>
+      </button>
+    </div>
+
+    <article class="detail" id="detail">
+      <div class="dhead">
+        <img class="hero-img" id="dImg" src="" alt="">
+        <div class="dhead-main">
+          <div class="tags">
+            <span class="tag" id="dCat">数码</span>
+            <span class="tag brand" id="dBrand">SONY</span>
+            <span class="tag" id="dData">参考报价</span>
+          </div>
+          <h2 id="dName">—</h2>
+          <p class="spec" id="dSpec">—</p>
+
+          <div class="kpis">
+            <div class="kpi low">
+              <span class="k" id="kLowLabel">最低到手价</span>
+              <span class="v" id="kLow">—</span>
+              <span class="s" id="kLowPlat">—</span>
+            </div>
+            <div class="kpi">
+              <span class="k" id="kHighLabel">最高到手价</span>
+              <span class="v" id="kHigh">—</span>
+              <span class="s" id="kHighPlat">—</span>
+            </div>
+            <div class="kpi diff">
+              <span class="k">平台价差</span>
+              <span class="v" id="kDiff">—</span>
+              <span class="s" id="kDiffPct">—</span>
+            </div>
+          </div>
+
+          <div class="verdict" id="verdict">—</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span class="lab">排序</span>
+        <select id="sortSel">
+          <option value="total">到手价：从低到高</option>
+          <option value="item">商品价：从低到高</option>
+          <option value="days">物流：从快到慢</option>
+          <option value="rating">评分：从高到低</option>
+        </select>
+        <label class="check"><input type="checkbox" id="allIn" checked><span>含运费与税费</span></label>
+        <span class="spacer"></span>
+        <span class="hint" id="rowHint">共 8 个平台报价</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span>平台</span></th>
+              <th class="c-item"><span>商品价</span></th>
+              <th class="c-ship"><span>国际运费</span></th>
+              <th class="c-tax"><span>预估税费</span></th>
+              <th><span>到手价</span></th>
+              <th><span>物流时效</span></th>
+              <th class="c-rate"><span>评分</span></th>
+              <th><span>操作</span></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="chart">
+        <div class="chart-head">
+          <span class="chart-title">各平台价格对比</span>
+          <span class="chart-sub" id="chartSub">按到手价由低到高</span>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <p class="note">
+        价格计算说明：到手价 = 商品价 + 国际运费 + 预估税费；不同平台按商品基价乘以平台系数测算。
+        参考报价会随汇率、平台活动与库存变化，请以平台结算页为准。汇率可在「我的」中调整，切换币种不会改变排序结果。
+      </p>
+    </article>
+  </section>
+
+</main>
+
+<!-- ===== 底部导航 ===== -->
+<nav class="dock" id="dock" aria-label="主导航">
+  <a class="dock-btn active" href="#/home" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>
+    </svg>
+    <span>首页</span>
+  </a>
+  <a class="dock-btn" href="#/live" data-tab="live">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </svg>
+    <span>实时</span>
+  </a>
+  <a class="dock-btn" href="#/category" data-tab="category">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>
+    </svg>
+    <span>分类</span>
+  </a>
+  <a class="dock-btn" href="#/favorites" data-tab="favorites">
+    <span class="dock-badge" id="favBadge" hidden>0</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+    </svg>
+    <span>收藏</span>
+  </a>
+  <a class="dock-btn" href="#/profile" data-tab="profile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+    </svg>
+    <span>我的</span>
+  </a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PLATFORMS = [
+    { id:'amazon', name:'Amazon 亚马逊', short:'Amazon', region:'美国站', code:'AMZ',
+      color:'#FF9900', factor:1.00, ship:0,    tax:0.085, days:'3-5 天',   dnum:3,  rating:4.6, url:'https://www.amazon.com' },
+    { id:'ebay', name:'eBay', short:'eBay', region:'美国站', code:'EBY',
+      color:'#E53238', factor:0.94, ship:9.9,  tax:0.06,  days:'5-8 天',   dnum:5,  rating:4.3, url:'https://www.ebay.com' },
+    { id:'aliexpress', name:'AliExpress 速卖通', short:'速卖通', region:'全球站', code:'ALI',
+      color:'#E62E04', factor:0.88, ship:4.5,  tax:0.12,  days:'7-12 天',  dnum:7,  rating:4.1, url:'https://www.aliexpress.com' },
+    { id:'temu', name:'Temu', short:'Temu', region:'美国站', code:'TEM',
+      color:'#FB7701', factor:0.82, ship:3.9,  tax:0.10,  days:'6-10 天',  dnum:6,  rating:4.0, url:'https://www.temu.com' },
+    { id:'shein', name:'SHEIN', short:'SHEIN', region:'全球站', code:'SHE',
+      color:'#111111', factor:0.86, ship:4.9,  tax:0.11,  days:'8-12 天',  dnum:8,  rating:4.2, url:'https://www.shein.com' },
+    { id:'walmart', name:'Walmart 沃尔玛', short:'沃尔玛', region:'美国站', code:'WMT',
+      color:'#0071CE', factor:0.95, ship:5.9,  tax:0.07,  days:'4-7 天',   dnum:4,  rating:4.4, url:'https://www.walmart.com' },
+    { id:'rakuten', name:'Rakuten 乐天', short:'乐天', region:'日本站', code:'RTN',
+      color:'#BF0000', factor:1.06, ship:8.5,  tax:0.10,  days:'6-9 天',   dnum:6,  rating:4.5, url:'https://www.rakuten.co.jp' },
+    { id:'shopee', name:'Shopee 虾皮', short:'虾皮', region:'东南亚站', code:'SHP',
+      color:'#EE4D2D', factor:0.90, ship:3.2,  tax:0.09,  days:'9-14 天',  dnum:9,  rating:4.2, url:'https://shopee.sg' }
+  ];
+
+  var PRODUCTS = [
+    { id:'xm5', cat:'数码', brand:'SONY', base:329,
+      name:'索尼 WH-1000XM5 头戴式降噪耳机',
+      spec:'黑色 · 蓝牙 5.2 · 30 小时续航 · 主动降噪',
+      img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UXVwbVBUroq3DUx4IJ6c91EFnZy' },
+    { id:'watch', cat:'数码', brand:'Apple', base:219,
+      name:'Apple Watch SE 智能手表（第 2 代）',
+      spec:'40mm 银色铝金属表壳 · GPS · 午夜色表带',
+      img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EkfRb1Dj2oR6fmxtdNBcFMbpnkg' },
+    { id:'af1', cat:'服饰', brand:'NIKE', base:88,
+      name:'Nike Air Force 1 低帮板鞋',
+      spec:'白色 · US 9 · 全掌气垫 · 真皮鞋面',
+      img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZfMpb7ibEohlH2xgHDIcg2uLnlK' },
+    { id:'serum', cat:'美妆', brand:'SK-II', base:118,
+      name:'SK-II 护肤精华露「神仙水」230ml',
+      spec:'230ml · 含 Pitera 酵母精华 · 玻璃瓶装',
+      img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZMuebpGSlor51mxtcTXcrYyenMd' },
+    { id:'lego', cat:'玩具', brand:'BRICK LAB', base:96,
+      name:'城市街景积木建筑模型 1368 颗粒',
+      spec:'1368 颗粒 · 18+ · 含小人仔与街灯配件',
+      img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A3Pxb5maroanRtxGeD7cDyqnnyc' },
+    { id:'thermos', cat:'家居', brand:'THERMOS', base:21,
+      name:'不锈钢真空保温杯 500ml',
+      spec:'500ml · 316 不锈钢 · 双层真空 · 一键开合',
+      img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CIFWbvEpiovdarxvpELcEwOJnmh' },
+
+    { id:'iphone16', cat:'数码', brand:'Apple', base:899,
+      name:'Apple iPhone 16 128GB 智能手机',
+      spec:'128GB · A18 芯片 · 6.1 英寸 OLED · 4800 万像素双摄',
+      emoji:'📱', tint:['#0f172a','#3b82f6'] },
+    { id:'ipad10', cat:'数码', brand:'Apple', base:349,
+      name:'Apple iPad（第 10 代）64GB',
+      spec:'10.9 英寸 Liquid Retina · Wi-Fi · 64GB · 支持 Apple Pencil',
+      emoji:'📲', tint:['#1e293b','#94a3b8'] },
+    { id:'kindle', cat:'数码', brand:'Amazon', base:159,
+      name:'Kindle Paperwhite 16GB 电子书阅读器',
+      spec:'7 英寸 300ppi · 16GB · IPX8 防水 · 冷暖光',
+      emoji:'📖', tint:['#0f766e','#5eead4'] },
+    { id:'mxmaster', cat:'数码', brand:'Logitech', base:99,
+      name:'罗技 MX Master 3S 无线鼠标',
+      spec:'8000 DPI · 静音微动 · 蓝牙 / 2.4G 双模 · 石墨黑',
+      emoji:'🖱️', tint:['#334155','#cbd5e1'] },
+    { id:'anker737', cat:'数码', brand:'Anker', base:149,
+      name:'Anker 737 便携充电宝 24000mAh',
+      spec:'24000mAh · 140W 双向快充 · 数显屏 · 三口输出',
+      emoji:'🔋', tint:['#0369a1','#7dd3fc'] },
+    { id:'airpodspro2', cat:'数码', brand:'Apple', base:249,
+      name:'Apple AirPods Pro 2 主动降噪耳机',
+      spec:'USB-C 版 · 主动降噪 · 自适应通透 · 单次 6 小时',
+      emoji:'🎧', tint:['#0f172a','#64748b'] },
+    { id:'switcholed', cat:'数码', brand:'Nintendo', base:349,
+      name:'Nintendo Switch OLED 游戏机',
+      spec:'7 英寸 OLED 屏 · 64GB · 白色 Joy-Con · 港版',
+      emoji:'🎮', tint:['#dc2626','#fca5a5'] },
+
+    { id:'nb990', cat:'服饰', brand:'New Balance', base:199,
+      name:'New Balance 990v6 复古跑鞋',
+      spec:'黑色 · US 9 · 透气网面 · ABZORB 缓震',
+      emoji:'👟', tint:['#475569','#cbd5e1'] },
+    { id:'levis511', cat:'服饰', brand:'Levi\'s', base:69,
+      name:"Levi's 511 修身直筒牛仔裤",
+      spec:'深蓝 · W32 L32 · 弹力棉 · 经典五袋款',
+      emoji:'👖', tint:['#1e3a8a','#93c5fd'] },
+    { id:'uniqlo', cat:'服饰', brand:'UNIQLO', base:49,
+      name:'优衣库 摇粒绒立领外套',
+      spec:'深灰 · M 码 · 双面摇粒绒 · 拉链立领',
+      emoji:'🧥', tint:['#065f46','#6ee7b7'] },
+
+    { id:'estee', cat:'美妆', brand:'ESTÉE LAUDER', base:105,
+      name:'雅诗兰黛 特润修护肌活精华露 50ml',
+      spec:'50ml · 小棕瓶 · 含二裂酵母发酵产物',
+      emoji:'🧴', tint:['#92400e','#fcd34d'] },
+    { id:'dior999', cat:'美妆', brand:'DIOR', base:42,
+      name:'迪奥 烈艳蓝金唇膏 999 正红',
+      spec:'3.5g · 哑光质地 · 经典正红色号',
+      emoji:'💄', tint:['#9d174d','#f9a8d4'] },
+
+    { id:'falcon', cat:'玩具', brand:'LEGO', base:159,
+      name:'LEGO 星球大战 千年隼 75257',
+      spec:'1351 颗粒 · 8-14 岁 · 含 7 个人仔',
+      emoji:'🚀', tint:['#1e293b','#7c3aed'] },
+    { id:'popmart', cat:'玩具', brand:'POP MART', base:15,
+      name:'POP MART MOLLY 盲盒手办',
+      spec:'随机 1 款 · 约 7cm · 潮玩手办',
+      emoji:'🧸', tint:['#be185d','#fbcfe8'] },
+
+    { id:'dyson', cat:'家居', brand:'DYSON', base:429,
+      name:'戴森 Supersonic 吹风机 HD15',
+      spec:'1600W · 智能温控 · 5 档风力 · 礼盒装',
+      emoji:'💨', tint:['#b91c1c','#fecaca'] },
+    { id:'zoji', cat:'家居', brand:'ZOJIRUSHI', base:259,
+      name:'象印 电饭煲 5.5 合',
+      spec:'5.5 合 · IH 压力 · 50 种菜单 · 日本制造',
+      emoji:'🍚', tint:['#78350f','#fcd34d'] },
+    { id:'ikea', cat:'家居', brand:'IKEA', base:249,
+      name:'宜家 MARKUS 人体工学办公椅',
+      spec:'高背网布 · 可调扶手 · 倾仰锁定 · 黑色',
+      emoji:'🪑', tint:['#065f46','#6ee7b7'] },
+
+    { id:'garmin265', cat:'运动', brand:'GARMIN', base:449,
+      name:'佳明 Forerunner 265 运动手表',
+      spec:'AMOLED 屏 · 多频 GPS · 15 天续航 · 心率血氧',
+      emoji:'⌚', tint:['#0f766e','#5eead4'] },
+    { id:'lululemon', cat:'运动', brand:'lululemon', base:98,
+      name:'lululemon Align 高腰瑜伽裤',
+      spec:'裸感面料 · 25 英寸 · 高腰 · 黑色',
+      emoji:'🧘', tint:['#6d28d9','#ddd6fe'] },
+
+    { id:'godiva', cat:'食品', brand:'GODIVA', base:38,
+      name:'GODIVA 松露巧克力礼盒 24 颗',
+      spec:'24 颗 · 多种口味 · 可可脂含量 55%',
+      emoji:'🍫', tint:['#78350f','#d97706'] },
+    { id:'twinings', cat:'食品', brand:'TWININGS', base:12,
+      name:'川宁 英式早餐红茶 100 袋装',
+      spec:'100 袋 × 2g · 原装进口 · 经典拼配',
+      emoji:'🍵', tint:['#14532d','#86efac'] },
+
+    { id:'pampers', cat:'母婴', brand:'Pampers', base:45,
+      name:'帮宝适 婴儿纸尿裤 大号 104 片',
+      spec:'L 码 · 9-14kg · 超薄干爽 · 拉拉裤',
+      emoji:'🍼', tint:['#0369a1','#bae6fd'] }
+  ];
+
+  var CATS = ['全部','数码','服饰','美妆','玩具','家居','运动','食品','母婴'];
+
+
+  var LOCAL_IMAGES = {
+    xm5: 'images/xm5.jpg',
+    watch: 'images/watch.jpg',
+    af1: 'images/af1.jpg',
+    serum: 'images/serum.jpg',
+    lego: 'images/lego.jpg',
+    thermos: 'images/thermos.jpg',
+    iphone16: 'images/iphone16.jpg',
+    ipad10: 'images/ipad10.jpg',
+    kindle: 'images/kindle.jpg',
+    mxmaster: 'images/mxmaster.jpg',
+    anker737: 'images/anker737.jpg',
+    airpodspro2: 'images/airpodspro2.jpg',
+    switcholed: 'images/switcholed.jpg',
+    nb990: 'images/nb990.jpg',
+    levis511: 'images/levis511.jpg',
+    uniqlo: 'images/uniqlo.jpg',
+    estee: 'images/estee.jpg',
+    dior999: 'images/dior999.jpg',
+    falcon: 'images/falcon.jpg',
+    popmart: 'images/popmart.jpg',
+    dyson: 'images/dyson.jpg',
+    zoji: 'images/zoji.jpg',
+    ikea: 'images/ikea.jpg',
+    garmin265: 'images/garmin265.jpg',
+    lululemon: 'images/lululemon.jpg',
+    godiva: 'images/godiva.jpg',
+    twinings: 'images/twinings.jpg',
+    pampers: 'images/pampers.jpg'
+  };
+
+  var CAT_ICONS = {
+    '数码':'💻','服饰':'👕','美妆':'💄','玩具':'🧸',
+    '家居':'🛋️','运动':'🏃','食品':'🍫','母婴':'🍼'
+  };
+
+  // 直接双击 HTML 时，实时接口走本地服务；通过 http://localhost:3000 打开时走同源相对路径。
+  var API_BASE = location.protocol === 'file:' ? 'http://localhost:3000' : '';
+
+  var state = {
+    currency: 'CNY',
+    rate: 7.24,
+    sort: 'total',
+    homeSort: 'default',
+    cat: '全部',
+    query: '',
+    sel: PRODUCTS[0].id,
+    allIn: true,
+    view: 'home',
+    tab: 'home',
+    sourceTab: 'home',
+    favorites: loadFavorites(),
+    liveQuery: '',
+    liveProvider: 'target',
+    liveProviderChosen: false,
+    liveResults: [],
+    liveSource: '',
+    liveLoading: false,
+    liveMessage: '',
+    liveFetchedAt: '',
+    backend: null,
+    backendMessage: ''
+  };
+
+  var el = {
+    productGrid: document.getElementById('productGrid'),
+    homeSub: document.getElementById('homeSub'),
+    homeSort: document.getElementById('homeSort'),
+    cats: document.getElementById('cats'),
+    search: document.getElementById('searchInput'),
+    clearBtn: document.getElementById('clearBtn'),
+    categoryGrid: document.getElementById('categoryGrid'),
+    favGrid: document.getElementById('favGrid'),
+    favSub: document.getElementById('favSub'),
+    profFavCount: document.getElementById('profFavCount'),
+    profProductCount: document.getElementById('profProductCount'),
+    profPlatformCount: document.getElementById('profPlatformCount'),
+    clearFavBtn: document.getElementById('clearFavBtn'),
+    liveSearchInput: document.getElementById('liveSearchInput'),
+    liveSearchBtn: document.getElementById('liveSearchBtn'),
+    liveStatus: document.getElementById('liveStatus'),
+    liveGrid: document.getElementById('liveGrid'),
+    liveTitle: document.getElementById('liveTitle'),
+    liveLede: document.getElementById('liveLede'),
+    liveSeg: document.getElementById('liveSeg'),
+    liveProviderHint: document.getElementById('liveProviderHint'),
+    liveNote: document.getElementById('liveNote'),
+    backendStatus: document.getElementById('backendStatus'),
+    syncRateBtn: document.getElementById('syncRateBtn'),
+    compareFav: document.getElementById('compareFav'),
+    backBtn: document.getElementById('backBtn'),
+    rateInput: document.getElementById('rateInput'),
+    rateApply: document.getElementById('rateApply'),
+    ratePill: document.getElementById('ratePill'),
+    favBadge: document.getElementById('favBadge'),
+    toast: document.getElementById('toast'),
+    statProducts: document.getElementById('statProducts'),
+    statPlatforms: document.getElementById('statPlatforms'),
+    statQuotes: document.getElementById('statQuotes'),
+    tbody: document.getElementById('tbody'),
+    bars: document.getElementById('bars'),
+    sortSel: document.getElementById('sortSel'),
+    allIn: document.getElementById('allIn'),
+    rowHint: document.getElementById('rowHint'),
+    chartSub: document.getElementById('chartSub'),
+    dImg: document.getElementById('dImg'),
+    dCat: document.getElementById('dCat'),
+    dBrand: document.getElementById('dBrand'),
+    dName: document.getElementById('dName'),
+    dSpec: document.getElementById('dSpec'),
+    kLow: document.getElementById('kLow'),
+    kLowPlat: document.getElementById('kLowPlat'),
+    kHigh: document.getElementById('kHigh'),
+    kHighPlat: document.getElementById('kHighPlat'),
+    kDiff: document.getElementById('kDiff'),
+    kDiffPct: document.getElementById('kDiffPct'),
+    kLowLabel: document.getElementById('kLowLabel'),
+    kHighLabel: document.getElementById('kHighLabel'),
+    verdict: document.getElementById('verdict')
+  };
+
+  var LIVE_NOTE_DEFAULT = el.liveNote ? el.liveNote.innerHTML : '';
+  var LIVE_TITLE_DEFAULT = el.liveTitle ? el.liveTitle.textContent : '实时搜索';
+  var LIVE_LEDE_DEFAULT = el.liveLede ? el.liveLede.innerHTML : '';
+
+  /* ================= 收藏 ================= */
+  function loadFavorites(){
+    try{
+      var raw = localStorage.getItem('pricescope.favorites');
+      var arr = raw ? JSON.parse(raw) : [];
+      if(!Array.isArray(arr)) return [];
+      return arr.filter(function(id){
+        for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id === id) return true; }
+        return false;
+      });
+    }catch(e){ return []; }
+  }
+
+  function saveFavorites(){
+    try{ localStorage.setItem('pricescope.favorites', JSON.stringify(state.favorites)); }catch(e){}
+  }
+
+  function isFav(id){ return state.favorites.indexOf(id) >= 0; }
+
+  function updateFavBadge(){
+    if(!el.favBadge) return;
+    var n = state.favorites.length;
+    el.favBadge.textContent = n;
+    el.favBadge.hidden = n === 0;
+  }
+
+  function paintFavButton(btn, id){
+    if(!btn) return;
+    var on = isFav(id);
+    if(!btn.hasAttribute('data-fav')) btn.setAttribute('data-fav', id);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '取消收藏' : '收藏');
+    var label = btn.querySelector('.fav-label');
+    if(label) label.textContent = on ? '已收藏' : '收藏';
+  }
+
+  function refreshFavButtons(){
+    var btns = document.querySelectorAll('.fav-btn[data-fav]');
+    for(var i=0;i<btns.length;i++){
+      paintFavButton(btns[i], btns[i].getAttribute('data-fav'));
+    }
+    if(el.compareFav && state.view === 'compare'){
+      paintFavButton(el.compareFav, state.sel);
+    }
+    updateFavBadge();
+  }
+
+  function toggleFav(id){
+    var i = state.favorites.indexOf(id);
+    if(i >= 0){
+      state.favorites.splice(i, 1);
+      toast('已取消收藏');
+    }else{
+      state.favorites.push(id);
+      toast('已收藏，可在「收藏」中查看');
+    }
+    saveFavorites();
+    updateFavBadge();
+    if(state.view === 'favorites'){
+      renderFavorites();
+    }else{
+      refreshFavButtons();
+      if(state.view === 'profile') renderProfile();
+    }
+  }
+
+  /* ================= 通用工具 ================= */
+  var toastTimer = null;
+  function toast(msg){
+    if(!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove('show'); }, 1800);
+  }
+
+  function round2(n){ return Math.round(n * 100) / 100; }
+
+  function escapeHtml(value){
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function rateText(){
+    return String(Number(state.rate.toFixed(4)));
+  }
+
+  function money(usd){
+    var v = usd * (state.currency === 'CNY' ? state.rate : 1);
+    var body = v.toLocaleString(state.currency === 'CNY' ? 'zh-CN' : 'en-US', {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+    return (state.currency === 'CNY' ? '¥' : '$') + body;
+  }
+
+  function quote(p, pl){
+    var item = round2(p.base * pl.factor);
+    var tax = round2(item * pl.tax);
+    var total = round2(item + pl.ship + tax);
+    return { item:item, ship:pl.ship, tax:tax, total:total };
+  }
+
+  function basisValue(q){ return state.allIn ? q.total : q.item; }
+
+  function rowsOf(p){
+    return PLATFORMS.map(function(pl){
+      var q = quote(p, pl);
+      return { pl:pl, q:q };
+    });
+  }
+
+  function sortRows(rows){
+    var r = rows.slice();
+    if(state.sort === 'total')      r.sort(function(a,b){ return basisValue(a.q) - basisValue(b.q); });
+    else if(state.sort === 'item')  r.sort(function(a,b){ return a.q.item - b.q.item; });
+    else if(state.sort === 'days')  r.sort(function(a,b){ return a.pl.dnum - b.pl.dnum; });
+    else                            r.sort(function(a,b){ return b.pl.rating - a.pl.rating; });
+    return r;
+  }
+
+  function findProduct(id){
+    for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id === id) return PRODUCTS[i]; }
+    return PRODUCTS[0];
+  }
+
+  function svgPlaceholder(p){
+    var c = p.tint || ['#4f46e5','#06b6d4'];
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">' +
+        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="480" height="480" fill="url(#bg)"/>' +
+        '<circle cx="400" cy="80" r="150" fill="rgba(255,255,255,.16)"/>' +
+        '<circle cx="70" cy="420" r="120" fill="rgba(255,255,255,.10)"/>' +
+        '<text x="240" y="250" font-size="190" text-anchor="middle" dominant-baseline="middle" ' +
+          'font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">' + p.emoji + '</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function imgOf(p){ return LOCAL_IMAGES[p.id] || p.img || svgPlaceholder(p); }
+
+  function visibleProducts(){
+    var q = state.query.trim().toLowerCase();
+    return PRODUCTS.filter(function(p){
+      var okCat = state.cat === '全部' || p.cat === state.cat;
+      if(!okCat) return false;
+      if(!q) return true;
+      var hay = (p.name + ' ' + p.brand + ' ' + p.cat + ' ' + p.spec).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+
+  function bestRow(rows){
+    var best = rows[0];
+    rows.forEach(function(r){ if(basisValue(r.q) < basisValue(best.q)) best = r; });
+    return best;
+  }
+
+  function productSummary(p){
+    var rows = rowsOf(p);
+    var low = Infinity, high = -Infinity, best = rows[0];
+    rows.forEach(function(r){
+      var v = r.q.total;
+      if(v < low){ low = v; best = r; }
+      if(v > high) high = v;
+    });
+    return { low:low, high:high, saving:high - low, best:best };
+  }
+
+  function heartIcon(){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
+  }
+
+  function emptyHtml(emoji, title, text, action){
+    return '<div class="empty-state"><div class="empty-emoji">' + emoji + '</div><h3>' + title + '</h3><p>' + text + '</p>' + (action || '') + '</div>';
+  }
+
+  function productCard(p, i){
+    var sum = productSummary(p);
+    var fav = isFav(p.id);
+    return '<article class="product-card" role="button" tabindex="0" data-open="' + p.id + '" aria-label="查看 ' + p.name + ' 的比价" style="animation-delay:' + (Math.min(i, 12) * 30) + 'ms">' +
+      '<div class="pc-media">' +
+        '<img src="' + imgOf(p) + '" alt="' + p.name + '" loading="lazy">' +
+        '<span class="pc-cat">' + p.cat + '</span>' +
+        '<button type="button" class="fav-btn' + (fav ? ' on' : '') + '" data-fav="' + p.id + '" aria-label="' + (fav ? '取消收藏' : '收藏') + '" aria-pressed="' + (fav ? 'true' : 'false') + '">' + heartIcon() + '</button>' +
+      '</div>' +
+      '<div class="pc-body">' +
+        '<span class="pc-brand">' + p.brand + '</span>' +
+        '<h3 class="pc-name">' + p.name + '</h3>' +
+        '<p class="pc-spec">' + p.spec + '</p>' +
+        '<div class="pc-foot">' +
+          '<div><span class="pc-from">最低到手价</span><span class="pc-price">' + money(sum.low) + '<small>起</small></span></div>' +
+          '<span class="pc-save">省 ' + money(sum.saving) + '</span>' +
+        '</div>' +
+        '<span class="pc-best">最低 <b>' + sum.best.pl.short + '</b> · ' + PLATFORMS.length + ' 个平台</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  /* ================= 渲染 ================= */
+  function renderCats(){
+    var html = '<span class="cat-label">分类</span>';
+    CATS.forEach(function(c){
+      var n = c === '全部' ? PRODUCTS.length : PRODUCTS.filter(function(p){ return p.cat === c; }).length;
+      html += '<button type="button" class="cat' + (state.cat === c ? ' active' : '') + '" data-cat="' + c + '"><span>' + c + '</span><em>' + n + '</em></button>';
+    });
+    el.cats.innerHTML = html;
+  }
+
+  function renderHome(){
+    if(el.search.value !== state.query) el.search.value = state.query;
+    el.homeSort.value = state.homeSort;
+    renderCats();
+
+    var list = visibleProducts();
+    if(state.homeSort === 'price'){
+      list.sort(function(a,b){ return productSummary(a).low - productSummary(b).low; });
+    }else if(state.homeSort === 'save'){
+      list.sort(function(a,b){ return productSummary(b).saving - productSummary(a).saving; });
+    }
+
+    el.homeSub.textContent = '共 ' + list.length + ' 件商品 · ' + PLATFORMS.length + ' 个平台';
+
+    if(!list.length){
+      el.productGrid.innerHTML = emptyHtml('🔍', '没有找到商品', '换个关键词，或者切换分类看看。', '<button class="btn-primary" type="button" data-reset-filter>查看全部商品</button>');
+      return;
+    }
+
+    var html = '';
+    list.forEach(function(p, i){ html += productCard(p, i); });
+    el.productGrid.innerHTML = html;
+  }
+
+  function renderCategory(){
+    var html = '';
+    CATS.slice(1).forEach(function(c){
+      var items = PRODUCTS.filter(function(p){ return p.cat === c; });
+      var min = Infinity;
+      items.forEach(function(p){ var s = productSummary(p); if(s.low < min) min = s.low; });
+      html += '<a class="cat-card" href="#/home" data-cat-link="' + c + '">' +
+        '<span class="cat-ico">' + (CAT_ICONS[c] || '🛍️') + '</span>' +
+        '<span class="cat-info"><strong>' + c + '</strong><em>' + items.length + ' 件商品</em><span>最低 ' + money(min) + ' 起</span></span>' +
+        '<span class="cat-arrow">→</span>' +
+      '</a>';
+    });
+    el.categoryGrid.innerHTML = html;
+  }
+
+  function renderFavorites(){
+    var list = state.favorites.slice().reverse().map(function(id){ return findProduct(id); });
+    el.favSub.textContent = list.length ? '已收藏 ' + list.length + ' 件商品，随时回来比价。' : '在商品卡片右上角点一下爱心，就能把喜欢的商品留在这里。';
+
+    if(!list.length){
+      el.favGrid.innerHTML = emptyHtml('♡', '还没有收藏', '看到喜欢的商品，点一下右上角的爱心就能收藏。', '<a class="btn-primary" href="#/home">去逛逛</a>');
+      return;
+    }
+
+    var html = '';
+    list.forEach(function(p, i){ html += productCard(p, i); });
+    el.favGrid.innerHTML = html;
+  }
+
+  function renderProfile(){
+    el.profFavCount.textContent = state.favorites.length;
+    el.profProductCount.textContent = PRODUCTS.length;
+    el.profPlatformCount.textContent = PLATFORMS.length;
+    el.rateInput.value = rateText();
+    syncCurrencyUI();
+    el.clearFavBtn.disabled = state.favorites.length === 0;
+    el.clearFavBtn.textContent = state.favorites.length ? '清空收藏（' + state.favorites.length + '）' : '暂无收藏';
+    updateBackendStatus();
+  }
+
+  function renderCompare(){
+    var p = findProduct(state.sel);
+    var rows = rowsOf(p);
+    var sorted = sortRows(rows);
+
+    var values = rows.map(function(r){ return basisValue(r.q); });
+    var lo = Math.min.apply(null, values);
+    var hi = Math.max.apply(null, values);
+    var cheapest = bestRow(rows);
+    var priciest = rows.reduce(function(a,b){ return basisValue(b.q) > basisValue(a.q) ? b : a; });
+    var diff = hi - lo;
+    var pct = hi > 0 ? (diff / hi * 100) : 0;
+
+    el.dImg.src = imgOf(p);
+    el.dImg.alt = p.name;
+    el.dCat.textContent = p.cat;
+    el.dBrand.textContent = p.brand;
+    el.dName.textContent = p.name;
+    el.dSpec.textContent = p.spec;
+
+    el.kLowLabel.textContent = state.allIn ? '最低到手价' : '最低商品价';
+    el.kHighLabel.textContent = state.allIn ? '最高到手价' : '最高商品价';
+    el.kLow.textContent = money(lo);
+    el.kLowPlat.textContent = cheapest.pl.name + ' · ' + cheapest.pl.region;
+    el.kHigh.textContent = money(hi);
+    el.kHighPlat.textContent = priciest.pl.name + ' · ' + priciest.pl.region;
+    el.kDiff.textContent = money(diff);
+    el.kDiffPct.textContent = '最高比最低贵 ' + pct.toFixed(1) + '%';
+
+    var basisWord = state.allIn ? '到手价' : '商品价';
+    el.verdict.innerHTML =
+      '<b>' + cheapest.pl.name + '</b> 的' + basisWord + '最低，为 <b>' + money(lo) + '</b>；' +
+      '比最贵的 <b>' + priciest.pl.name + '</b>（' + money(hi) + '）便宜 <b>' + money(diff) + '</b>，' +
+      '相当于省下 ' + pct.toFixed(1) + '% 。';
+
+    el.compareFav.setAttribute('data-fav', p.id);
+    paintFavButton(el.compareFav, p.id);
+
+    renderRows(sorted, lo);
+    renderBars(sorted, hi);
+
+    var sortWord = state.sort === 'total'
+      ? (state.allIn ? '到手价' : '商品价')
+      : ({ item:'商品价', days:'物流时效', rating:'平台评分' })[state.sort];
+    el.rowHint.textContent = '共 ' + rows.length + ' 个平台报价 · 按' + sortWord + '排列';
+    el.chartSub.textContent = state.allIn ? '按到手价（含运费税费）对比' : '按商品价（不含运费税费）对比';
+  }
+
+  function renderRows(sorted, lowest){
+    var html = '';
+    sorted.forEach(function(r){
+      var pl = r.pl, q = r.q;
+      var isLow = basisValue(q) === lowest;
+      html +=
+        '<tr' + (isLow ? ' class="cheapest"' : '') + '>' +
+          '<td><div class="plat">' +
+            '<span class="badge" style="background:' + pl.color + '1f;color:' + pl.color + ';border:1px solid ' + pl.color + '40">' + pl.code + '</span>' +
+            '<span class="plat-name"><span class="n">' + pl.name + (isLow ? '<span class="tag-low">最低</span>' : '') + '</span>' +
+            '<span class="r">' + pl.region + '</span></span>' +
+          '</div></td>' +
+          '<td class="num c-item' + (!state.allIn && isLow ? ' strong lowest' : '') + '"><span>' + money(q.item) + '</span></td>' +
+          '<td class="num c-ship ' + (q.ship ? 'mute' : '') + '"><span>' + (q.ship ? money(q.ship) : '免运费') + '</span></td>' +
+          '<td class="num mute c-tax"><span>' + money(q.tax) + '</span></td>' +
+          '<td class="num strong' + (state.allIn ? (isLow ? ' lowest' : '') : ' mute') + '"><span>' + money(q.total) + '</span></td>' +
+          '<td><span class="day">' + pl.days + '</span></td>' +
+          '<td class="c-rate"><span class="rating"><span class="star">★</span><span>' + pl.rating.toFixed(1) + '</span></span></td>' +
+          '<td><a class="buy" href="' + pl.url + '" target="_blank" rel="noopener noreferrer"><span>去平台</span><span>↗</span></a></td>' +
+        '</tr>';
+    });
+    el.tbody.innerHTML = html;
+  }
+
+  function renderBars(sorted, hi){
+    var html = '';
+    var lowest = Math.min.apply(null, sorted.map(function(x){ return basisValue(x.q); }));
+    sorted.forEach(function(r){
+      var pl = r.pl;
+      var val = basisValue(r.q);
+      var w = hi > 0 ? Math.max(6, (val / hi) * 100) : 0;
+      var isLow = val === lowest;
+      html +=
+        '<div class="bar-row' + (isLow ? ' cheap' : '') + '">' +
+          '<span class="bar-name">' + pl.short + '</span>' +
+          '<div class="bar-track"><span class="bar-fill" data-w="' + w.toFixed(1) + '" style="background:linear-gradient(90deg,' + pl.color + ',' + pl.color + 'cc)"></span></div>' +
+          '<span class="bar-val">' + money(val) + '</span>' +
+        '</div>';
+    });
+    el.bars.innerHTML = html;
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        var fills = el.bars.querySelectorAll('.bar-fill');
+        for(var i = 0; i < fills.length; i++){
+          fills[i].style.width = fills[i].getAttribute('data-w') + '%';
+        }
+      });
+    });
+  }
+
+  /* ================= 实时搜索 ================= */
+  function formatTime(iso){
+    if(!iso) return '';
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return '';
+    return '更新于 ' + d.toLocaleTimeString('zh-CN', { hour:'2-digit', minute:'2-digit' });
+  }
+
+  function updateBackendStatus(){
+    if(!el.backendStatus) return;
+    if(!state.backend){
+      el.backendStatus.textContent = '实时搜索：正在检测…';
+      return;
+    }
+    if(!state.backend.ok){
+      el.backendStatus.textContent = '实时搜索：静态演示模式（本地数据）';
+      return;
+    }
+    var sourceText = '';
+    if(state.backend.ebay) sourceText = state.backend.sandbox ? 'eBay Sandbox 已配置（测试数据）' : 'eBay 已配置';
+    else if(state.backend.target) sourceText = 'Target 实时已启用';
+    else sourceText = 'eBay / Target 未配置（演示数据）';
+    el.backendStatus.textContent = '实时搜索：' + sourceText;
+  }
+
+  function chooseDefaultProvider(health){
+    if(state.liveProviderChosen) return;
+    var pref = String((health && health.preferredProvider) || 'auto').toLowerCase();
+    var ebayOk = !!(health && health.ebay);
+    var targetOk = !!(health && health.target);
+    if(pref === 'target' && targetOk) state.liveProvider = 'target';
+    else if(pref === 'ebay' && ebayOk) state.liveProvider = 'ebay';
+    else if(ebayOk) state.liveProvider = 'ebay';
+    else if(targetOk) state.liveProvider = 'target';
+    else state.liveProvider = 'target';
+  }
+
+  function syncLiveProviderUI(){
+    if(!el.liveSeg) return;
+    var health = state.backend || {};
+    var targetOk = !state.backend || health.target === true;
+    var ebayOk = !state.backend || health.ebay === true;
+    var btns = el.liveSeg.querySelectorAll('[data-live-provider]');
+    for(var i=0;i<btns.length;i++){
+      var provider = btns[i].getAttribute('data-live-provider');
+      var enabled = provider === 'target' ? targetOk : ebayOk;
+      btns[i].disabled = !enabled;
+      btns[i].classList.toggle('active', provider === state.liveProvider);
+    }
+    if(el.liveProviderHint){
+      if(!state.backend){
+        el.liveProviderHint.textContent = '正在检测…';
+      }else if(!state.backend.ok){
+        el.liveProviderHint.textContent = '静态演示';
+      }else if(state.liveProvider === 'ebay'){
+        el.liveProviderHint.textContent = state.backend.ebay
+          ? (state.backend.sandbox ? 'Sandbox 测试数据' : '已连接')
+          : '未配置';
+      }else{
+        el.liveProviderHint.textContent = state.backend.target ? 'Target 美国站' : '未启用';
+      }
+    }
+  }
+
+  function selectLiveProvider(provider){
+    if(!provider) return;
+    var health = state.backend || {};
+    var ok = provider === 'ebay' ? health.ebay : health.target;
+    if(state.backend && !ok) return;
+    if(state.liveProvider === provider){ state.liveProviderChosen = true; return; }
+    state.liveProvider = provider;
+    state.liveProviderChosen = true;
+    syncLiveProviderUI();
+    if(state.liveQuery) runLiveSearch();
+    else renderLive();
+  }
+
+  async function checkBackend(){
+    try{
+      var res = await fetch(API_BASE + '/api/health');
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      state.backend = await res.json();
+      state.backendMessage = '';
+    }catch(e){
+      state.backend = { ok:false, ebay:false, target:false, demo:true };
+      state.backendMessage = '本地服务未连接，请先双击 start.bat';
+    }
+    chooseDefaultProvider(state.backend);
+    syncLiveProviderUI();
+    updateBackendStatus();
+    if(state.view === 'live') renderLive();
+  }
+
+  function liveCard(item, i){
+    var title = escapeHtml(item.title || '未命名商品');
+    var image = item.image ? escapeHtml(item.image) : svgPlaceholder({ emoji:'🛒', tint:['#4f46e5','#06b6d4'] });
+    var price = item.price != null ? money(Number(item.price)) : '—';
+    var shipBadge = '看运费';
+    var shipClass = 'unknown';
+    var shipDetail = '运费见平台';
+    if(item.shipping === 0 || item.shipping === '0'){
+      shipBadge = '包邮'; shipClass = 'free'; shipDetail = '包邮';
+    }else if(item.shipping != null && isFinite(Number(item.shipping))){
+      shipBadge = '运费'; shipClass = 'ship'; shipDetail = '运费 ' + money(Number(item.shipping));
+    }
+    var condition = escapeHtml(item.condition || '');
+    var seller = escapeHtml(item.seller || '');
+    var feedback = item.sellerFeedback ? escapeHtml(String(item.sellerFeedback)) : '';
+    var ratingText = '';
+    if(item.rating){
+      ratingText = '★ ' + Number(item.rating).toFixed(1) + (item.ratingCount ? ' (' + item.ratingCount + ')' : '');
+    }else if(feedback){
+      ratingText = '好评 ' + feedback + '%';
+    }
+    var meta = [condition, seller ? '卖家 ' + seller : '', ratingText].filter(Boolean).join(' · ') || '商品信息以平台为准';
+    var source = item.source || 'demo';
+    var isDemo = source === 'demo';
+    var isTarget = source === 'target';
+    var sourceName = isTarget ? 'Target' : (source === 'ebay' ? 'eBay' : '演示');
+    var brandLabel = isDemo ? 'DEMO' : (isTarget ? 'TARGET · LIVE' : 'EBAY · LIVE');
+    var resultLabel = isDemo ? '本地演示数据' : (isTarget ? 'Target 实时结果' : 'eBay 实时结果');
+    var href = escapeHtml(item.url || '#');
+    var target = isDemo ? '' : ' target="_blank" rel="noopener noreferrer"';
+    var locationText = item.location ? escapeHtml(item.location) : '';
+    var best = [shipDetail, locationText, resultLabel].filter(Boolean).join(' · ');
+    return '<a class="product-card live-card" href="' + href + '"' + target + ' style="animation-delay:' + (Math.min(i, 12) * 30) + 'ms">' +
+      '<div class="pc-media">' +
+        '<img src="' + image + '" alt="' + title + '" loading="lazy">' +
+        '<span class="pc-cat">' + sourceName + '</span>' +
+      '</div>' +
+      '<div class="pc-body">' +
+        '<span class="pc-brand">' + brandLabel + '</span>' +
+        '<h3 class="pc-name">' + title + '</h3>' +
+        '<p class="pc-spec">' + meta + '</p>' +
+        '<div class="pc-foot">' +
+          '<div><span class="pc-from">' + (isDemo ? '参考商品价' : '实时商品价') + '</span><span class="pc-price">' + price + '</span></div>' +
+          '<span class="pc-save ' + shipClass + '">' + shipBadge + '</span>' +
+        '</div>' +
+        '<span class="pc-best">' + best + '</span>' +
+      '</div>' +
+    '</a>';
+  }
+
+  function renderLive(){
+    if(el.liveSearchInput.value !== state.liveQuery) el.liveSearchInput.value = state.liveQuery;
+    syncLiveProviderUI();
+
+    if(state.liveLoading){
+      el.liveStatus.className = 'live-status';
+      el.liveStatus.innerHTML = '<span class="dot"></span><span>正在搜索...</span>';
+      el.liveGrid.innerHTML = emptyHtml('⌕', '正在搜索商品', '正在获取实时结果，请稍候...');
+      return;
+    }
+
+    if(state.liveSource === 'ebay' || state.liveSource === 'target'){
+      var sourceName = state.liveSource === 'target' ? 'Target 实时' : 'eBay 实时';
+      el.liveStatus.className = 'live-status';
+      el.liveStatus.innerHTML = '<span class="dot"></span><span>数据源：<b>' + sourceName + '</b></span><span>共 <b>' + state.liveResults.length + '</b> 件</span><span class="spacer"></span><span>' + escapeHtml(formatTime(state.liveFetchedAt)) + '</span>';
+    }else if(state.liveSource === 'demo'){
+      el.liveStatus.className = 'live-status warn';
+      el.liveStatus.innerHTML = '<span class="dot"></span><span>数据源：<b>本地演示</b></span><span>' + escapeHtml(state.liveMessage || '配置 eBay 或 Target 后可切换实时结果') + '</span>';
+    }else if(state.liveSource === 'error'){
+      el.liveStatus.className = 'live-status error';
+      el.liveStatus.innerHTML = '<span class="dot"></span><span>搜索失败：' + escapeHtml(state.liveMessage || '网络错误') + '</span>';
+    }else if(state.backend && !state.backend.ok){
+      el.liveStatus.className = 'live-status warn';
+      el.liveStatus.innerHTML = '<span class="dot"></span><span>当前为<b>静态演示模式</b>：搜索本地 28 件商品，未连接实时 API</span>';
+    }else if(!state.backend){
+      el.liveStatus.className = 'live-status';
+      el.liveStatus.innerHTML = '<span class="dot"></span><span>正在检测实时数据源…</span>';
+    }else{
+      el.liveStatus.className = 'live-status';
+      el.liveStatus.innerHTML = '<span class="dot"></span><span>' + (state.backend.ebay
+        ? (state.backend.sandbox ? 'eBay Sandbox 已就绪（测试数据）' : 'eBay 实时搜索已就绪')
+        : (state.backend.target ? 'Target 实时搜索已就绪' : 'eBay / Target 未配置，将使用本地演示数据')) + '</span>';
+    }
+
+    if(state.liveResults.length){
+      var html = '';
+      state.liveResults.forEach(function(item, i){ html += liveCard(item, i); });
+      el.liveGrid.innerHTML = html;
+    }else if(state.liveQuery && (state.liveSource === 'ebay' || state.liveSource === 'target' || state.liveSource === 'demo')){
+      el.liveGrid.innerHTML = emptyHtml('🔍', '没有找到商品', '换个关键词试试。');
+    }else if(state.liveSource === 'error'){
+      el.liveGrid.innerHTML = emptyHtml('!', '搜索失败', '请确认本地服务已启动，然后重试。');
+    }else if(state.backend && !state.backend.ok){
+      el.liveGrid.innerHTML = emptyHtml('⌕', '静态演示搜索', '当前未连接实时 API，输入关键词会搜索本地 28 件商品。');
+    }else{
+      el.liveGrid.innerHTML = emptyHtml('⌕', '搜索任意商品', '例如「Sony WH-1000XM5」「iPhone 16」「Dyson」；当前支持 Target / eBay 实时搜索。');
+    }
+
+    var staticMode = state.backend && !state.backend.ok;
+    if(el.liveTitle){
+      el.liveTitle.textContent = staticMode ? '实时搜索（静态演示）' : LIVE_TITLE_DEFAULT;
+    }
+    if(el.liveLede){
+      el.liveLede.innerHTML = staticMode
+        ? '当前为静态演示版本：搜索会匹配本地 28 件商品；Target / eBay 实时接口需要部署后端。'
+        : LIVE_LEDE_DEFAULT;
+    }
+    if(el.liveNote){
+      el.liveNote.innerHTML = staticMode
+        ? '当前为静态演示模式：搜索会匹配本地 28 件商品，不使用 Target / eBay 实时接口。'
+        : LIVE_NOTE_DEFAULT;
+    }
+  }
+
+  async function runLiveSearch(){
+    var q = el.liveSearchInput.value.trim();
+    if(!q){
+      toast('请输入商品关键词');
+      el.liveSearchInput.focus();
+      return;
+    }
+    state.liveQuery = q;
+
+    if(!state.backend) await checkBackend();
+    if(!state.backend || !state.backend.ok){
+      var needle = q.toLowerCase();
+      var localItems = PRODUCTS.filter(function(p){
+        return (p.name + ' ' + p.brand + ' ' + p.cat + ' ' + p.spec).toLowerCase().indexOf(needle) >= 0;
+      }).slice(0, 24).map(function(p){
+        return {
+          id: p.id,
+          title: p.name,
+          price: p.base,
+          currency: 'USD',
+          shipping: 0,
+          condition: '静态演示',
+          seller: 'PriceScope',
+          sellerFeedback: '',
+          location: '',
+          image: imgOf(p),
+          url: '#/compare/' + p.id,
+          buyingOptions: ['FIXED_PRICE'],
+          source: 'demo'
+        };
+      });
+      state.liveLoading = false;
+      el.liveSearchBtn.disabled = false;
+      state.liveResults = localItems;
+      state.liveSource = 'demo';
+      state.liveMessage = '静态演示模式：显示本地 28 件商品';
+      state.liveFetchedAt = new Date().toISOString();
+      renderLive();
+      return;
+    }
+
+    state.liveLoading = true;
+    state.liveSource = '';
+    state.liveMessage = '';
+    el.liveSearchBtn.disabled = true;
+    renderLive();
+
+    try{
+      var res = await fetch(API_BASE + '/api/search?q=' + encodeURIComponent(q) + '&limit=24&provider=' + encodeURIComponent(state.liveProvider));
+      var data = await res.json();
+      if(!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      state.liveResults = data.items || [];
+      state.liveSource = data.source || 'demo';
+      state.liveMessage = data.warning || '';
+      state.liveFetchedAt = data.fetchedAt || new Date().toISOString();
+    }catch(e){
+      state.liveResults = [];
+      state.liveSource = 'error';
+      state.liveMessage = e.message || '网络错误';
+    }
+
+    state.liveLoading = false;
+    el.liveSearchBtn.disabled = false;
+    renderLive();
+  }
+
+  async function syncRate(){
+    try{
+      var res = await fetch(API_BASE + '/api/rate');
+      var data = await res.json();
+      if(!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      if(!data.rate) throw new Error('汇率数据无效');
+      state.rate = Number(data.rate);
+      updateRatePill();
+      if(el.rateInput) el.rateInput.value = rateText();
+      renderCurrentView();
+      toast('已同步实时汇率 1 USD ≈ ¥' + Number(state.rate).toFixed(4));
+    }catch(e){
+      toast('汇率同步失败：' + (e.message || '网络错误'));
+    }
+  }
+
+  /* ================= 导航 ================= */
+  function syncCurrencyUI(){
+    var btns = document.querySelectorAll('.seg-btn[data-cur]');
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-cur') === state.currency);
+    }
+  }
+
+  function updateRatePill(){
+    if(el.ratePill) el.ratePill.innerHTML = '汇率 1 USD ≈ <b>¥' + rateText() + '</b>';
+  }
+
+  function renderCurrentView(){
+    if(state.view === 'home') renderHome();
+    else if(state.view === 'live') renderLive();
+    else if(state.view === 'category') renderCategory();
+    else if(state.view === 'favorites') renderFavorites();
+    else if(state.view === 'profile') renderProfile();
+    else if(state.view === 'compare') renderCompare();
+    updateFavBadge();
+  }
+
+  function showView(view){
+    state.view = view;
+    var views = document.querySelectorAll('.view');
+    for(var i=0;i<views.length;i++){
+      views[i].classList.toggle('active', views[i].id === view + 'View');
+    }
+    var activeTab = view === 'compare' ? state.sourceTab : view;
+    var btns = document.querySelectorAll('.dock-btn');
+    for(var j=0;j<btns.length;j++){
+      btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === activeTab);
+    }
+    renderCurrentView();
+    window.scrollTo(0, 0);
+  }
+
+  function route(){
+    var raw = (location.hash || '').replace(/^#\/?/, '');
+    var parts = raw.split('/');
+    var view = parts[0] || 'home';
+
+    if(view === 'compare' && parts[1]){
+      var p = findProduct(decodeURIComponent(parts[1]));
+      if(p){
+        state.sel = p.id;
+        showView('compare');
+        return;
+      }
+    }
+
+    if(['home','live','category','favorites','profile'].indexOf(view) < 0) view = 'home';
+    state.tab = view;
+    state.sourceTab = view;
+    showView(view);
+  }
+
+  function openProduct(id){
+    state.sourceTab = state.tab;
+    state.sel = id;
+    var target = '#/compare/' + id;
+    if(location.hash === target) showView('compare');
+    else location.hash = target;
+  }
+
+  function goBack(){
+    var tab = state.sourceTab || 'home';
+    var target = '#/' + tab;
+    if(location.hash === target) showView(tab);
+    else location.hash = target;
+  }
+
+  function applyRate(){
+    var v = parseFloat(el.rateInput.value);
+    if(!isFinite(v) || v < 5 || v > 12){
+      el.rateInput.value = rateText();
+      el.rateInput.focus();
+      toast('请输入 5–12 之间的汇率');
+      return;
+    }
+    state.rate = v;
+    updateRatePill();
+    renderCurrentView();
+    toast('汇率已更新');
+  }
+
+  /* ================= 事件 ================= */
+  function handleProductClick(e){
+    var fav = e.target.closest('.fav-btn');
+    if(fav){
+      e.stopPropagation();
+      toggleFav(fav.getAttribute('data-fav'));
+      return;
+    }
+    var card = e.target.closest('[data-open]');
+    if(card) openProduct(card.getAttribute('data-open'));
+  }
+
+  function handleCardKey(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    if(e.target.closest('.fav-btn')) return;
+    var card = e.target.closest('[data-open]');
+    if(card){
+      e.preventDefault();
+      openProduct(card.getAttribute('data-open'));
+    }
+  }
+
+  el.productGrid.addEventListener('click', handleProductClick);
+  el.productGrid.addEventListener('keydown', handleCardKey);
+  el.favGrid.addEventListener('click', handleProductClick);
+  el.favGrid.addEventListener('keydown', handleCardKey);
+
+  el.cats.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-cat]');
+    if(!btn) return;
+    state.cat = btn.getAttribute('data-cat');
+    renderHome();
+  });
+
+  el.search.addEventListener('input', function(){
+    state.query = el.search.value;
+    renderHome();
+  });
+
+  el.clearBtn.addEventListener('click', function(){
+    el.search.value = '';
+    state.query = '';
+    renderHome();
+    el.search.focus();
+  });
+
+  el.homeSort.addEventListener('change', function(){
+    state.homeSort = el.homeSort.value;
+    renderHome();
+  });
+
+  el.sortSel.addEventListener('change', function(){
+    state.sort = el.sortSel.value;
+    renderCompare();
+  });
+
+  el.allIn.addEventListener('change', function(){
+    state.allIn = el.allIn.checked;
+    renderCompare();
+  });
+
+  el.backBtn.addEventListener('click', goBack);
+
+  el.compareFav.addEventListener('click', function(){
+    if(state.sel) toggleFav(state.sel);
+  });
+
+  el.rateApply.addEventListener('click', applyRate);
+  el.rateInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyRate(); }
+  });
+
+  el.clearFavBtn.addEventListener('click', function(){
+    if(!state.favorites.length) return;
+    if(!window.confirm('确定清空全部收藏吗？')) return;
+    state.favorites = [];
+    saveFavorites();
+    updateFavBadge();
+    renderProfile();
+    toast('收藏已清空');
+  });
+
+  el.liveSearchBtn.addEventListener('click', runLiveSearch);
+  el.liveSearchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); runLiveSearch(); }
+  });
+
+  if(el.liveSeg){
+    el.liveSeg.addEventListener('click', function(e){
+      var btn = e.target.closest('[data-live-provider]');
+      if(btn) selectLiveProvider(btn.getAttribute('data-live-provider'));
+    });
+  }
+
+  el.syncRateBtn.addEventListener('click', syncRate);
+
+  document.addEventListener('click', function(e){
+    var seg = e.target.closest('.seg-btn[data-cur]');
+    if(seg){
+      state.currency = seg.getAttribute('data-cur');
+      syncCurrencyUI();
+      renderCurrentView();
+      return;
+    }
+
+    var catLink = e.target.closest('[data-cat-link]');
+    if(catLink){
+      e.preventDefault();
+      state.cat = catLink.getAttribute('data-cat-link');
+      state.query = '';
+      if(el.search) el.search.value = '';
+      if(location.hash === '#/home') renderHome();
+      else location.hash = '#/home';
+      return;
+    }
+
+    var liveRetry = e.target.closest('[data-live-retry]');
+    if(liveRetry){
+      checkBackend();
+      return;
+    }
+
+    var reset = e.target.closest('[data-reset-filter]');
+    if(reset){
+      state.cat = '全部';
+      state.query = '';
+      state.homeSort = 'default';
+      if(el.search) el.search.value = '';
+      renderHome();
+    }
+  });
+
+  window.addEventListener('hashchange', route);
+
+  /* ================= 初始化 ================= */
+  syncCurrencyUI();
+  updateRatePill();
+  updateFavBadge();
+  el.statProducts.textContent = PRODUCTS.length;
+  el.statPlatforms.textContent = PLATFORMS.length;
+  el.statQuotes.textContent = PRODUCTS.length * PLATFORMS.length;
+  route();
+  checkBackend();
+
+  var initialParams = new URLSearchParams(location.search);
+  var initialProvider = initialParams.get('provider');
+  if(initialProvider === 'target' || initialProvider === 'ebay'){
+    state.liveProvider = initialProvider;
+    state.liveProviderChosen = true;
+    syncLiveProviderUI();
+  }
+  var initialLive = initialParams.get('live');
+  if(initialLive){
+    state.liveQuery = initialLive;
+    el.liveSearchInput.value = initialLive;
+    if(location.hash !== '#/live') location.hash = '#/live';
+    runLiveSearch();
+  }
+})();
+</script>
+</body>
+</html>
